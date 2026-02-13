@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+       
+        :root {
+            --bg-muted: #a4a5b3;
+            --card-blue: #4b5263;
+            --accent-red: #b32d2e;
+            --text-main: #333c4e;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-muted);
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* --- Global Layout --- */
+        .section-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h2 { color: white; margin-bottom: 20px; font-size: 1.5rem; }
+        p.sub-text { color: #d1d5db; font-size: 0.9rem; margin-bottom: 25px; }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('entry.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 { font-size: 3rem; margin: 0; font-weight: 800; }
+        .hero p { max-width: 600px; font-size: 1.1rem; margin: 15px 0; }
+
+        .btn-group { display: flex; gap: 15px; margin-top: 20px; }
+        .btn {
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-dark { background: #2c2f3a; color: white; }
+        .btn-white { background: white; color: #2c2f3a; }
+
+        /* --- Feature Grid --- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background-color: var(--card-blue);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .feature-card i { font-size: 1.2rem; color: #a5b4fc; }
+        .feature-card span { font-size: 0.85rem; font-weight: 600; line-height: 1.2; }
+
+        /* --- Large CTA (Footer Area) --- */
+        .final-cta {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .final-cta h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+    <section class="hero">
+        <h1>Smart, Secure & Simple Online Banking</h1>
+        <p>Manage your money anytime, anywhere with our modern online banking experience. Check balances, transfer money, pay bills, and track expenses securely.</p>
+        <div class="btn-group">
+            <a href="login.html" class="btn btn-dark">Log In</a>
+            <a href="register.html" class="btn btn-white">Register</a>
+        </div>
+    </section>
+
+    <div class="section-container">
+        
+        <h2>Why Choose Our Online Banking?</h2>
+        <div class="feature-grid">
+            <div class="feature-card"><i class="fas fa-shield-alt"></i> <span>Secure<br>Transactions</span></div>
+            <div class="feature-card"><i class="fas fa-exchange-alt"></i> <span>Fast & Easy<br>Transfers</span></div>
+            <div class="feature-card"><i class="fas fa-user-cog"></i> <span>User-Friendly<br>Design</span></div>
+            <div class="feature-card"><i class="fas fa-chart-line"></i> <span>Smart<br>Dashboard</span></div>
+            <div class="feature-card"><i class="fas fa-clock"></i> <span>24/7 Access</span></div>
+        </div>
+
+        <h2>How It Works</h2>
+        <div class="feature-grid">
+            <div class="feature-card"><i class="fas fa-user-plus"></i> <span>Create<br>Account</span></div>
+            <div class="feature-card"><i class="fas fa-lock"></i> <span>Login<br>Securely</span></div>
+            <div class="feature-card"><i class="fas fa-desktop"></i> <span>View<br>Dashboard</span></div>
+            <div class="feature-card"><i class="fas fa-random"></i> <span>Make<br>Transactions</span></div>
+            <div class="feature-card"><i class="fas fa-history"></i> <span>Track History</span></div>
+        </div>
+
+        <h2>Who Can Use This Platform?</h2>
+        <div class="feature-grid">
+            <div class="feature-card"><i class="fas fa-graduation-cap"></i> <span>Students learning UI/UX</span></div>
+            <div class="feature-card"><i class="fas fa-code"></i> <span>Developers practicing frontend</span></div>
+            <div class="feature-card"><i class="fas fa-chalkboard-teacher"></i> <span>Trainers & demo projects</span></div>
+            <div class="feature-card"><i class="fas fa-university"></i> <span>Mock banking presentations</span></div>
+        </div>
+
+    </div>
+
+    <section class="final-cta">
+        <h2>Ready to Explore Online Banking?</h2>
+        <p class="sub-text">Experience a modern and user-friendly banking interface designed for simplicity and security.</p>
+        <div class="btn-group" style="justify-content: center;">
+            <button class="btn btn-dark" style="background: #3c4252;">Start Demo</button>
+            <button class="btn btn-dark">Login Now</button>
+        </div>
+    </section>
+   
+   
+
+
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+    
+</body>
+</html>

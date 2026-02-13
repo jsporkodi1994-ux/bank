@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1.2rem; }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .notif-bell { 
+            background: var(--btn-dark); 
+            color: white; 
+            padding: 8px; 
+            border-radius: 6px; 
+            position: relative; 
+        }
+        .bell-dot { 
+            width: 8px; height: 8px; background: red; 
+            border-radius: 50%; position: absolute; top: 5px; right: 5px; 
+        }
+
+        /* --- Layout --- */
+        .main-wrapper { display: flex; flex-grow: 1; }
+        
+        /* Sidebar (Standard across app) */
+        .sidebar { width: 250px; padding: 25px; border-right: 1px solid rgba(0,0,0,0.1); }
+        .nav-item { padding: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; border-radius: 8px; margin-bottom: 5px; }
+        .nav-item.active { background: var(--accent-blue); color: white; }
+
+        /* --- Notification Feed --- */
+        .content { flex-grow: 1; padding: 40px; }
+        .page-title-box { border: 1px solid rgba(0,0,0,0.1); padding: 25px; border-radius: 12px; margin-bottom: 30px; }
+        
+        .time-label { font-weight: bold; margin: 25px 0 15px; display: block; }
+        
+        .notif-group { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 10px 0; margin-bottom: 20px; }
+        
+        .notif-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .notif-item:last-child { border-bottom: none; }
+        
+        .notif-icon {
+            width: 40px; height: 40px; background: var(--btn-dark);
+            color: white; border-radius: 8px; display: flex;
+            align-items: center; justify-content: center;
+        }
+              /* --- Sidebar Navigation (Consistent with Dashboard) --- */
+        .sidebar {
+            width: 250px;
+            border-right: var(--border-soft);
+           float: left;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .profile img { width: 40px; height: 40px; border-radius: 50%; }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+          
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+       
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #4b5263, #2c2f3a);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+ <aside class="sidebar">
+        <div class="profile">
+            <img src="profile.jpg" alt="Emily">
+            <span>Emily Carter</span>
+        </div>
+        <div class="nav-item active"><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></div>
+        <div class="nav-item"><a href="accounts.html"><i class="fas fa-university"></i> Accounts</a></div>
+        <div class="nav-item"><a href="payment.html"><i class="fas fa-file-invoice-dollar"></i> Payments</a></div>
+        <div class="nav-item"><a href="transfer.html"><i class="fas fa-exchange-alt"></i> Transfers</a></div>
+        <div class="nav-item"><a href="statement.html"><i class="fas fa-history"></i> Statements</a></div>
+        <div class="nav-item"><a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a></div>
+        <footer>
+             <div class="nav-item"><a href="help.html"> Help and Support</a></div>
+        <div class="nav-item"><a href="profile.html">Profile & settings</a></div>
+        </footer>
+   
+    </aside>
+<div class="main-wrapper">
+        
+        <main class="content">
+            <div class="page-title-box"><h2>Notifications</h2></div>
+
+            <span class="time-label">Today</span>
+            <div class="notif-group">
+                <div class="notif-item">
+                    <div class="notif-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div><strong>Payment Sent</strong><p style="font-size: 0.8rem; opacity: 0.7;">Your transfer of $500.00 was successful.</p></div>
+                </div>
+                <div class="notif-item">
+                    <div class="notif-icon"><i class="fas fa-wallet"></i></div>
+                    <div><strong>Balance Update</strong><p style="font-size: 0.8rem; opacity: 0.7;">Your checking account balance is now $6,432.10.</p></div>
+                </div>
+            </div>
+
+            <span class="time-label">Yesterday</span>
+            <div class="notif-group">
+                <div class="notif-item">
+                    <div class="notif-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div><strong>Security Alert</strong><p style="font-size: 0.8rem; opacity: 0.7;">New login detected from a Chrome browser.</p></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+
+
+      <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          /* --- Sidebar Navigation (Consistent with Dashboard) --- */
+        .sidebar {
+            width: 250px;
+            border-right: var(--border-soft);
+           float: left;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .profile img { width: 40px; height: 40px; border-radius: 50%; }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+          
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+       
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #4b5263, #2c2f3a);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        /* --- Main Content Area --- */
+        .content {
+            flex-grow: 1;
+            padding: 40px 60px;
+            overflow-y: auto;
+        }
+
+        .header-box {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- Card Section Layout --- */
+        .card-category-title {
+            font-size: 1rem;
+            font-weight: bold;
+            margin: 30px 0 15px;
+            color: var(--sidebar-text);
+        }
+
+        .card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-info h4 { font-size: 1.1rem; margin-bottom: 5px; }
+        .card-info p { font-size: 0.85rem; opacity: 0.8; margin-bottom: 15px; }
+
+        .btn-manage {
+            background-color: var(--btn-dark);
+            color: white;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* --- Visual Card Objects --- */
+        .card-visual {
+            width: 240px;
+            height: 140px;
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            box-shadow: var(--card-shadow);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-debit { background: linear-gradient(135deg, #2c3e50, #000000); }
+        .card-rewards { background: linear-gradient(135deg, #bdc3c7, #2c3e50); }
+        .card-travel { background: linear-gradient(135deg, #a8e063, #56ab2f); }
+
+        .chip {
+            width: 35px;
+            height: 25px;
+            background: #f1c40f;
+            border-radius: 4px;
+        }
+
+        .card-number { font-family: 'Courier New', monospace; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+     <aside class="sidebar">
+        <div class="profile">
+            <img src="profile.jpg" alt="Emily">
+            <span>Emily Carter</span>
+        </div>
+        <div class="nav-item active"><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></div>
+        <div class="nav-item"><a href="accounts.html"><i class="fas fa-university"></i> Accounts</a></div>
+        <div class="nav-item"><a href="payment.html"><i class="fas fa-file-invoice-dollar"></i> Payments</a></div>
+        <div class="nav-item"><a href="transfer.html"><i class="fas fa-exchange-alt"></i> Transfers</a></div>
+        <div class="nav-item"><a href="statement.html"><i class="fas fa-history"></i> Statements</a></div>
+        <div class="nav-item"><a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a></div>
+        <footer>
+             <div class="nav-item"><a href="help.html"> Help and Support</a></div>
+        <div class="nav-item"><a href="profile.html">Profile & settings</a></div>
+        </footer>
+   
+    </aside>
+    <main class="content">
+        <div class="header-box">
+            <h2>Cards</h2>
+        </div>
+
+        <div class="card-category-title">Debit Cards</div>
+        <div class="card-row">
+            <div class="card-info">
+                <h4>Checking Account Debit Card</h4>
+                <p>Ending in 4567</p>
+                <button class="btn-manage">Manage</button>
+            </div>
+            <div class="card-visual card-debit">
+               <img src="c1.jpg">
+            </div>
+        </div>
+
+        <div class="card-category-title">Credit Cards</div>
+        <div class="card-row">
+            <div class="card-info">
+                <h4>Rewards Credit Card</h4>
+                <p>Ending in 8901</p>
+                <button class="btn-manage">Manage</button>
+            </div>
+            <div class="card-visual card-rewards">
+                <img src="c2.jpg">
+            </div>
+        </div>
+
+        <div class="card-row">
+            <div class="card-info">
+                <h4>Travel Credit Card</h4>
+                <p>Ending in 2345</p>
+                <button class="btn-manage">Manage</button>
+            </div>
+            <div class="card-visual card-travel">
+               <img src="c3.jpg">
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+    
+</body>
+</html>

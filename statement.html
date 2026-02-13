@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          /* --- Sidebar Navigation (Consistent with Dashboard) --- */
+        .sidebar {
+            width: 250px;
+            border-right: var(--border-soft);
+           float: left;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .profile img { width: 40px; height: 40px; border-radius: 50%; }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+          
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+       
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #4b5263, #2c2f3a);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        /* --- Main Content --- */
+        .content {
+            flex-grow: 1;
+            padding: 40px 60px;
+            overflow-y: auto;
+        }
+
+        .stmt-header {
+            border: 1px solid rgba(0,0,0,0.1);
+            padding: 25px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 30px;
+        }
+
+        /* --- Account Summary --- */
+        .summary-box { margin-bottom: 40px; }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 40px;
+            max-width: 700px;
+        }
+
+        .summary-item {
+            border-bottom: var(--border-white);
+            padding-bottom: 10px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        /* --- Filter Controls --- */
+        .controls-section { margin-bottom: 40px; }
+        
+        .filter-row {
+            display: flex;
+            background: var(--btn-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            width: fit-content;
+            margin-bottom: 15px;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .filter-btn.active { background: rgba(255,255,255,0.2); }
+
+        .search-bar {
+            width: 100%;
+            max-width: 700px;
+            background: var(--btn-dark);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            color: white;
+            font-size: 0.85rem;
+        }
+
+        /* --- Transaction Table --- */
+        .table-section {
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.03);
+        }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        thead { background: var(--accent-blue); color: white; }
+        th, td { padding: 15px 25px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+        /* Status Pills */
+        .status {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: inline-block;
+            background: var(--btn-dark);
+            color: white;
+        }
+
+        .status.pending { opacity: 0.6; }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: var(--text-main);
+        }
+
+        /* --- Export Button Group --- */
+        .export-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 80px;
+        }
+
+        .btn {
+            background-color: var(--btn-dark);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Empty State Section --- */
+        .empty-state {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .illustration {
+            width: 320px;
+            height: 180px;
+            background-color: #f3e5d0; /* Off-white/cream paper color */
+            margin: 0 auto 25px;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Simulating the "dog-ear" fold on the paper icon */
+        .illustration::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--bg-muted) 50%, #e6d5bc 50%);
+            border-bottom-left-radius: 8px;
+        }
+
+        .empty-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .empty-sub {
+            font-size: 0.9rem;
+            color: #4b5263;
+            max-width: 450px;
+            margin: 0 auto 30px;
+            line-height: 1.5;
+        }
+
+        .btn-refresh {
+            padding: 10px 35px;
+            background: #4b5263;
+        }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+     <aside class="sidebar">
+        <div class="profile">
+            <img src="profile.jpg" alt="Emily">
+            <span>Emily Carter</span>
+        </div>
+        <div class="nav-item active"><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></div>
+        <div class="nav-item"><a href="accounts.html"><i class="fas fa-university"></i> Accounts</a></div>
+        <div class="nav-item"><a href="payment.html"><i class="fas fa-file-invoice-dollar"></i> Payments</a></div>
+        <div class="nav-item"><a href="transfer.html"><i class="fas fa-exchange-alt"></i> Transfers</a></div>
+        <div class="nav-item"><a href="statement.html"><i class="fas fa-history"></i> Statements</a></div>
+        <div class="nav-item"><a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a></div>
+        <footer>
+             <div class="nav-item"><a href="help.html"> Help and Support</a></div>
+        <div class="nav-item"><a href="profile.html">Profile & settings</a></div>
+        </footer>
+   
+    </aside>
+    <main class="content">
+        <div class="stmt-header">
+            <h2>Account Statement</h2>
+        </div>
+
+        <div class="summary-box">
+            <p style="font-weight: bold; margin-bottom: 15px;">Account Summary</p>
+            <div class="summary-grid">
+                <div class="summary-item">Sophia Carter</div>
+                <div class="summary-item">1234567890</div>
+                <div class="summary-item">Checking Account</div>
+                <div class="summary-item">$6,432.10</div>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.8rem; opacity: 0.7;">July 20, 2024</p>
+        </div>
+
+        <div class="controls-section">
+            <p style="font-weight: bold; margin-bottom: 15px;">Filter & Controls</p>
+            <div class="filter-row">
+                <button class="filter-btn">Last 7 Days</button>
+                <button class="filter-btn active">Last 30 Days</button>
+                <button class="filter-btn">Custom Date</button>
+            </div>
+            <div class="filter-row" style="margin-bottom: 25px;">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Credit</button>
+                <button class="filter-btn">Debit</button>
+            </div>
+            <input type="text" class="search-bar" placeholder="Search transactions...">
+        </div>
+
+        <div class="table-section">
+            <p style="font-weight: bold; margin-bottom: 15px; color: var(--sidebar-text);">Transaction Statement</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Reference Number</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Grocery Shopping</td>
+                        <td>-$45.20</td>
+                        <td>2024-07-18</td>
+                        <td>REF987654</td>
+                        <td><span class="status">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>Salary Deposit</td>
+                        <td>+$4,500.00</td>
+                        <td>2024-07-15</td>
+                        <td>REF123456</td>
+                        <td><span class="status">Completed</span></td>
+                    </tr>
+                    <tr>
+                        <td>Pending Transfer</td>
+                        <td>-$200.00</td>
+                        <td>2024-07-19</td>
+                        <td>REF456789</td>
+                        <td><span class="status pending">Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <div class="container">
+        <h2>Download & Export</h2>
+
+        <div class="export-actions">
+            <button class="btn">Download as PDF</button>
+            <button class="btn">Download as Excel</button>
+        </div>
+
+        <div class="export-actions" style="margin-top: -60px;">
+            <button class="btn">Email Statement</button>
+        </div>
+
+        <div class="empty-state">
+            <div class="illustration">
+                <img src="transaction.jpg">
+            </div>
+            
+            <div class="empty-title">No Transactions Found</div>
+            <p class="empty-sub">
+                There are no transactions matching your search criteria. Please adjust your filters or try again later.
+            </p>
+
+            <button class="btn btn-refresh">Refresh</button>
+        </div>
+    </div>
+    
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+    
+</body>
+</html>

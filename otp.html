@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #a4a5b3;
+            --card-bg: #3c4252;
+            --accent-red: #b32d2e;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Reusing Header Styles */
+        .top-accent { height: 4px; background-color: var(--accent-red); width: 100%; }
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8f9fa; /* Lighter top area as seen in image */
+            padding: 12px 40px;
+            box-sizing: border-box;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .logo { font-family: 'Georgia', serif; font-size: 1.4rem; color: #4b5263; font-weight: bold; }
+
+        /* OTP Notification Banner */
+        .otp-banner {
+            background-color: var(--card-bg);
+            color: #bdc3c7;
+            width: 90%;
+            max-width: 900px;
+            margin-top: 30px;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            line-height: 1.6;
+        }
+        .otp-banner strong { color: #ffffff; font-size: 1.1rem; }
+
+        /* Main Form Area */
+        .container {
+            text-align: center;
+            margin-top: 100px;
+            color: white;
+            max-width: 500px;
+        }
+
+        h2 { font-size: 2rem; margin-bottom: 10px; }
+        p.instruction { font-size: 0.9rem; color: #4b5263; margin-bottom: 30px; }
+
+        /* OTP Inputs */
+        .otp-inputs {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .otp-inputs input {
+            width: 50px;
+            height: 60px;
+            border: none;
+            border-radius: 4px;
+            background-color: white;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Button */
+        .verify-btn {
+            background: linear-gradient(to bottom, #4b5263, #2c2f3a);
+            color: white;
+            border: 1px solid #5a6275;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .verify-btn:hover { transform: translateY(-2px); }
+
+    </style>
+</head>
+<body>
+
+    <div class="top-accent"></div>
+    <header class="header">
+        <div class="logo"><i class="fas fa-university"></i> SecureBank</div>
+    </header>
+
+    <div class="otp-banner">
+        IOB - Bank verification<br>
+        Your OTP is hear,- <strong>232345</strong><br>
+        Related about Bank Account Register
+    </div>
+
+    <main class="container">
+        <h2>Enter OTP</h2>
+        <p class="instruction">Please enter the One-Time Password (OTP) sent to your registered mobile number for verification.</p>
+        
+        <div class="otp-inputs">
+            <input type="text" maxlength="1" id="num">
+            <input type="text" maxlength="1" id="num1">
+            <input type="text" maxlength="1" id="num2">
+            <input type="text" maxlength="1" id="num3">
+            <input type="text" maxlength="1" id="num4">
+            <input type="text" maxlength="1" id="num5">
+        </div>
+
+        <a href="dashboard.html" class="verify-btn">Verify & Register</a>
+    </main>
+    <script>
+         const numInput = document.getElementById("num");
+
+    numInput.addEventListener("focus", () => {
+    if (numInput.value === "") {
+        numInput.value = "2";
+    }
+});
+ const num1Input = document.getElementById("num1");
+
+    num1Input.addEventListener("focus", () => {
+    if (num1Input.value === "") {
+        num1Input.value = "3";
+    }
+});
+ const num2Input = document.getElementById("num2");
+
+    num2Input.addEventListener("focus", () => {
+    if (num2Input.value === "") {
+        num2Input.value = "2";
+    }
+});
+ const num3Input = document.getElementById("num3");
+
+    num3Input.addEventListener("focus", () => {
+    if (num3Input.value === "") {
+        num3Input.value = "3";
+    }
+});
+ const num4Input = document.getElementById("num4");
+
+    num4Input.addEventListener("focus", () => {
+    if (num4Input.value === "") {
+        num4Input.value = "4";
+    }
+});
+ const num5Input = document.getElementById("num5");
+
+    num5Input.addEventListener("focus", () => {
+    if (num5Input.value === "") {
+        num5Input.value = "5";
+    }
+});
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{background-color: #A4A4B2;}
+        h1,p{color: white;}
+        .login{background-color: #485478; color: white;
+        border: 1px solid #A4A4B2; border-radius: 10px; padding: 10px 40px;}
+            .log{padding: 200px;}
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.PNG">
+        <hr>
+    </header>
+    <div class="log">
+        <h1> Welcome Back</h1><br>
+        <form>
+            <label for="name">Username/Email</label><br><br>
+            <input type="text" name="name" id="name" placeholder="Enter your username or email" required><br><br>
+            <label for="pwd">Password</label><br><br>
+            <input type="password" name="pwd" id="pwd" placeholder="Enter your password" ><br><br>
+            <input type="checkbox">
+            <label for="rem">Remember Me</label><br><br>
+            <a href="dashboard.html" class="login">Login</a><br><br>
+            <p>forgot password?</p>
+        </form>
+        
+    </div>
+    <script>
+        const NameInput = document.getElementById("name");
+
+    NameInput.addEventListener("focus", () => {
+    if (NameInput.value === "") {
+        NameInput.value = "gayathri1345@gmail.com";
+    }
+});
+  const pwdInput = document.getElementById("pwd");
+
+    pwdInput.addEventListener("focus", () => {
+    if (pwdInput.value === "") {
+        pwdInput.value = "123456";
+    }
+});
+    </script>
+</body>
+</html>

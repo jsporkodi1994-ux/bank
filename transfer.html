@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          /* --- Sidebar Navigation (Consistent with Dashboard) --- */
+        .sidebar {
+            width: 250px;
+            border-right: var(--border-soft);
+           float: left;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .profile img { width: 40px; height: 40px; border-radius: 50%; }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+          
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+       
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #4b5263, #2c2f3a);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        /* --- Main Content Area --- */
+        .content {
+            flex-grow: 1;
+            padding: 40px 60px;
+            overflow-y: auto;
+        }
+
+        .page-header {
+            border: var(--border-soft);
+            padding: 25px 35px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- Filter Controls --- */
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .filter-dropdown {
+            background-color: #2c2f3a;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        /* --- Transaction Table --- */
+        .table-container {
+            border: var(--border-soft);
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        
+        thead { background-color: var(--table-header); color: white; }
+        
+        th, td { padding: 18px 25px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+        tr:last-child td { border-bottom: none; }
+
+        .amt-pos { color: #2ecc71; font-weight: 600; }
+        .amt-neg { color: #333c4e; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+     <aside class="sidebar">
+        <div class="profile">
+            <img src="profile.jpg" alt="Emily">
+            <span>Emily Carter</span>
+        </div>
+        <div class="nav-item active"><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></div>
+        <div class="nav-item"><a href="accounts.html"><i class="fas fa-university"></i> Accounts</a></div>
+        <div class="nav-item"><a href="payment.html"><i class="fas fa-file-invoice-dollar"></i> Payments</a></div>
+        <div class="nav-item"><a href="transfer.html"><i class="fas fa-exchange-alt"></i> Transfers</a></div>
+        <div class="nav-item"><a href="statement.html"><i class="fas fa-history"></i> Statements</a></div>
+        <div class="nav-item"><a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a></div>
+        <footer>
+             <div class="nav-item"><a href="help.html"> Help and Support</a></div>
+        <div class="nav-item"><a href="profile.html">Profile & settings</a></div>
+        </footer>
+   
+    </aside>
+
+    <main class="content">
+        <div class="page-header">
+            <h2>Transaction History</h2>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-dropdown">Date range <i class="fas fa-chevron-down"></i></button>
+            <button class="filter-dropdown">Credit / Debit <i class="fas fa-chevron-down"></i></button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Sent To</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2024-01-15</td>
+                        <td>Grocery Store Purchase</td>
+                        <td>UID-10000259458695</td>
+                        <td class="amt-neg">-$75.50</td>
+                    </tr>
+                    <tr>
+                        <td>2024-01-14</td>
+                        <td>Salary Deposit</td>
+                        <td>UID-10000858965898</td>
+                        <td class="amt-pos">+$3,500.00</td>
+                    </tr>
+                    <tr>
+                        <td>2024-01-12</td>
+                        <td>Online Shopping</td>
+                        <td>UID-10000123954789</td>
+                        <td class="amt-neg">-$120.00</td>
+                    </tr>
+                    <tr>
+                        <td>2024-01-10</td>
+                        <td>Restaurant Bill</td>
+                        <td>UID-10102399956712</td>
+                        <td class="amt-neg">-$90.75</td>
+                    </tr>
+                    <tr>
+                        <td>2024-01-08</td>
+                        <td>ATM Withdrawal</td>
+                        <td>UID-100158878965423</td>
+                        <td class="amt-neg">-$200.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+    
+</body>
+</html>

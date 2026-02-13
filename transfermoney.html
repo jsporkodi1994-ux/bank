@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            --bg-muted: #a4a5b3;
+            --input-bg: #4b5263;
+            --text-light: #ffffff;
+            --text-label: #333c4e;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Header Re-used --- */
+        .header {
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+        .logo { font-family: 'Georgia', serif; font-size: 1.4rem; color: #4b5263; font-weight: bold; }
+
+        /* --- Form Container --- */
+        .transfer-container {
+            width: 90%;
+            max-width: 650px;
+            margin-top: 80px;
+        }
+
+        h2 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: var(--text-label);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* --- Styled Inputs --- */
+        .input-field {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: none;
+            border-radius: 8px;
+            padding: 15px 20px;
+            color: white;
+            font-size: 0.9rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+
+        .input-field::placeholder {
+            color: #bdc3c7;
+            font-size: 0.85rem;
+        }
+
+        /* Select styling reset */
+        select.input-field {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        /* --- Transfer Button --- */
+        .btn-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 40px;
+        }
+
+        .transfer-btn {
+            background: linear-gradient(to bottom, #4b5263, #2c2f3a);
+            color: white;
+            border: 1px solid #5a6275;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+        }
+
+        .transfer-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <header class="header">
+        <div class="logo"><i class="fas fa-university"></i> SecureBank</div>
+    </header>
+
+    <main class="transfer-container">
+        <h2>Send Money</h2>
+
+        <div class="form-group">
+            <label>From account</label>
+            <select class="input-field">
+                <option value="" disabled selected></option>
+                <option value="savings">Savings Account (**** 7890)</option>
+                <option value="checking">Checking Account (**** 1234)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Account Number</label>
+            <input type="text" class="input-field" placeholder="Enter account number">
+        </div>
+
+        <div class="form-group">
+            <label>Amount</label>
+            <input type="number" class="input-field" placeholder="Enter amount">
+        </div>
+
+        <div class="form-group">
+            <label>Remarks</label>
+            <input type="text" class="input-field" placeholder="Optional">
+        </div>
+
+        <div class="btn-wrapper">
+            <button class="transfer-btn">Transfer</button>
+        </div>
+    </main>
+
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+    
+</body>
+</html>

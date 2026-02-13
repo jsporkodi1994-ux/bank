@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          /* --- Sidebar Navigation (Consistent with Dashboard) --- */
+        .sidebar {
+            width: 250px;
+            border-right: var(--border-soft);
+           float: left;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .profile img { width: 40px; height: 40px; border-radius: 50%; }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+          
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+       
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #4b5263, #2c2f3a);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* --- Main Content Area --- */
+        .content {
+            flex-grow: 1;
+            padding: 40px 60px;
+            overflow-y: auto;
+        }
+
+        .section-header {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+        }
+
+        h2 { font-size: 1.6rem; color: #2c2f3a; margin-bottom: 10px; }
+        .sub-label { font-size: 0.9rem; font-weight: 600; margin-bottom: 15px; display: block; }
+
+        /* --- Account Information Card --- */
+        .info-card {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 40px;
+            background: var(--card-bg);
+            margin-bottom: 40px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px 60px;
+        }
+
+        .info-item {
+            border-bottom: var(--border-line);
+            padding-bottom: 15px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        /* --- Linked Cards Section --- */
+        .card-list { display: flex; flex-direction: column; gap: 15px; }
+
+        .card-item {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #2c2f3a;
+            font-weight: 600;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 30px;
+            background-color: #333c4e;
+            border-radius: 4px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+     <aside class="sidebar">
+        <div class="profile">
+            <img src="profile.jpg" alt="Emily">
+            <span>Emily Carter</span>
+        </div>
+        <div class="nav-item active"><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></div>
+        <div class="nav-item"><a href="accounts.html"><i class="fas fa-university"></i> Accounts</a></div>
+        <div class="nav-item"><a href="payment.html"><i class="fas fa-file-invoice-dollar"></i> Payments</a></div>
+        <div class="nav-item"><a href="transfer.html"><i class="fas fa-exchange-alt"></i> Transfers</a></div>
+        <div class="nav-item"><a href="statement.html"><i class="fas fa-history"></i> Statements</a></div>
+        <div class="nav-item"><a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a></div>
+        <footer>
+             <div class="nav-item"><a href="help.html"> Help and Support</a></div>
+        <div class="nav-item"><a href="profile.html">Profile & settings</a></div>
+        </footer>
+   
+    </aside>
+
+    <main class="content">
+        <div class="section-header">
+            <h2>Account Details</h2>
+        </div>
+
+        <span class="sub-label">Account Information</span>
+        <div class="info-card">
+            <div class="info-grid">
+                <div class="info-item">Checking</div>
+                <div class="info-item">Main Branch</div>
+                <div class="info-item">MB0001234</div>
+                <div class="info-item">$5,250.00</div>
+            </div>
+        </div>
+
+        <span class="sub-label">Linked Cards</span>
+        <div class="card-list">
+            <div class="card-item">
+                <div class="card-icon"></div>
+                Debit Card
+            </div>
+            <div class="card-item">
+                <div class="card-icon"></div>
+                Credit Card
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+    
+</body>
+</html>

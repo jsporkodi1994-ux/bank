@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1,p{color: white; }
+        *{background-color: #A4A4B2;}
+        .otp{ border: 1px solid #485478; border-radius: 10px; background-color: #485478;}
+        .ent{background-color:#485478 ; padding: 10px 30px;color: white;}
+    </style>
+</head>
+<body>
+   <header>
+    <img src="logo.PNG">
+    
+   </header>
+   <hr>
+   <h1>Create your account</h1>
+   <form>
+    <label for="name">Full name</label><br><br>
+    <input type="text" id="name" placeholder="Enter your full name" class="ent"><br><br>
+    <label for="mail">Email</label><br><br>
+    <input type="email" id="mail" placeholder="Enter your email" class="ent"><br><br>
+    <label for="num">Phone Number</label><br><br>
+    <input type="tel" id="num" placeholder="Enter your Phone Number" class="ent"><br><br>
+    <label for="pwd">Password</label><br><br>
+    <input type="password" id="pwd" placeholder="Create a password" class="ent"><br><br>
+    <label for="cpwd">Confirm Password</label><br><br>
+    <input type="password" id="cpwd" placeholder="Confirm your password" class="ent"><br><br>
+    <a href="otp.html" class="otp"> Send OTP</a>
+    <p> Already have an account ? Log in</p>
+</form>
+<script>
+     const NameInput = document.getElementById("name");
+
+    NameInput.addEventListener("focus", () => {
+    if (NameInput.value === "") {
+        NameInput.value = "Gayathri S";
+    }
+});
+
+ const mailInput = document.getElementById("mail");
+
+    mailInput.addEventListener("focus", () => {
+    if (mailInput.value === "") {
+        mailInput.value = "gayathri1345@gmail.com";
+    }
+});
+     const numInput = document.getElementById("num");
+
+    numInput.addEventListener("focus", () => {
+    if (numInput.value === "") {
+        numInput.value = "9898989898";
+    }
+});
+ const pwdInput = document.getElementById("pwd");
+
+    pwdInput.addEventListener("focus", () => {
+    if (pwdInput.value === "") {
+        pwdInput.value = "9898989898";
+    }
+});
+ const cpwdInput = document.getElementById("cpwd");
+
+    cpwdInput.addEventListener("focus", () => {
+    if (cpwdInput.value === "") {
+        cpwdInput.value = "9898989898";
+    }
+});
+</script>
+</body>
+</html>

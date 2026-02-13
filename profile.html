@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          /* --- Sidebar Navigation (Consistent with Dashboard) --- */
+        .sidebar {
+            width: 250px;
+            border-right: var(--border-soft);
+           float: left;
+            flex-direction: column;
+            padding: 25px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .profile img { width: 40px; height: 40px; border-radius: 50%; }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+          
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+       
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #4b5263, #2c2f3a);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        /* --- Main Content --- */
+        .content {
+            flex-grow: 1;
+            padding: 40px 60px;
+            overflow-y: auto;
+        }
+
+        .page-header {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            background: var(--row-bg);
+            margin-bottom: 35px;
+        }
+
+        .settings-section { margin-bottom: 30px; }
+        .section-label { 
+            font-size: 0.9rem; 
+            font-weight: bold; 
+            margin-bottom: 15px; 
+            display: block; 
+            color: var(--sidebar-text);
+        }
+
+        /* --- Settings Rows --- */
+        .settings-row {
+            background: var(--row-bg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .settings-row:hover { background: rgba(255,255,255,0.1); }
+
+        .row-left { display: flex; align-items: center; gap: 20px; }
+        
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background: var(--btn-dark);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .text-info h4 { font-size: 0.95rem; margin-bottom: 2px; }
+        .text-info p { font-size: 0.8rem; opacity: 0.7; }
+
+        .row-right { color: var(--sidebar-text); opacity: 0.5; }
+
+        /* --- Custom Toggle Switch --- */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px; width: 16px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--btn-dark); }
+        input:checked + .slider:before { transform: translateX(22px); }
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+ <aside class="sidebar">
+        <div class="profile">
+            <img src="profile.jpg" alt="Emily">
+            <span>Emily Carter</span>
+        </div>
+        <div class="nav-item active"><a href="dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></div>
+        <div class="nav-item"><a href="accounts.html"><i class="fas fa-university"></i> Accounts</a></div>
+        <div class="nav-item"><a href="payment.html"><i class="fas fa-file-invoice-dollar"></i> Payments</a></div>
+        <div class="nav-item"><a href="transfer.html"><i class="fas fa-exchange-alt"></i> Transfers</a></div>
+        <div class="nav-item"><a href="statement.html"><i class="fas fa-history"></i> Statements</a></div>
+        <div class="nav-item"><a href="cards.html"><i class="fas fa-credit-card"></i> Cards</a></div>
+        <footer>
+             <div class="nav-item"><a href="help.html"> Help and Support</a></div>
+        <div class="nav-item"><a href="profile.html">Profile & settings</a></div>
+        </footer>
+   
+    </aside>
+
+    <main class="content">
+        <div class="page-header">
+            <h2>Profile & Settings</h2>
+        </div>
+
+        <div class="settings-section">
+            <span class="section-label">Profile</span>
+            <div class="settings-row">
+                <div class="row-left">
+                    <div class="icon-box"><i class="fas fa-user"></i></div>
+                    <div class="text-info">
+                        <h4>Personal Information</h4>
+                        <p>Manage your personal information</p>
+                    </div>
+                </div>
+                <div class="row-right"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <span class="section-label">Security</span>
+            <div class="settings-row">
+                <div class="row-left">
+                    <div class="icon-box"><i class="fas fa-lock"></i></div>
+                    <div class="text-info">
+                        <h4>Password</h4>
+                        <p>Change your password</p>
+                    </div>
+                </div>
+                <div class="row-right"><i class="fas fa-chevron-right"></i></div>
+            </div>
+
+            <div class="settings-row">
+                <div class="row-left">
+                    <div class="icon-box"><i class="fas fa-fingerprint"></i></div>
+                    <div class="text-info">
+                        <h4>Biometric Authentication</h4>
+                        <p>Enable biometric authentication for faster login</p>
+                    </div>
+                </div>
+                <div class="row-right">
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <span class="section-label">Preferences</span>
+            <div class="settings-row">
+                <div class="row-left">
+                    <div class="icon-box"><i class="fas fa-globe"></i></div>
+                    <div class="text-info">
+                        <h4>Language</h4>
+                        <p>Select your preferred language</p>
+                    </div>
+                </div>
+                <div class="row-right">
+                    <span style="font-size: 0.85rem; margin-right: 10px;">English</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+    
+</body>
+</html>
